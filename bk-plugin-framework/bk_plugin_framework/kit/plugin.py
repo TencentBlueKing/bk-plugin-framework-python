@@ -210,9 +210,9 @@ class Plugin(metaclass=PluginMeta):
             },
         }
 
-        answer_stream = getattr(cls.Meta, "answer_stream", None)
-        if answer_stream:
-            data["answer_stream"] = answer_stream
+        output_stream = getattr(cls.Meta, "output_stream", None)
+        if output_stream:
+            data["output_stream"] = output_stream
 
         inputs_cls = getattr(cls, "Inputs", None)
         if inputs_cls:
