@@ -16,4 +16,4 @@ from .logs import Logs  # noqa
 from .meta import Meta  # noqa
 from .plugin_api_dispatch import PluginAPIDispatch  # noqa
 from .schedule import Schedule  # noqa
-from .stream import plugin_stream  # noqa
+from .stream import Stream  # noqa

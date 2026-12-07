@@ -12,7 +12,7 @@ specific language governing permissions and limitations under the License.
 import importlib
 import sys
 
-from django.urls import include, path, re_path
+from django.urls import include, path
 
 from bk_plugin_framework.envs import settings
 from bk_plugin_framework.services.bpf_service import api
@@ -30,7 +30,7 @@ urlpatterns = [
     path(r"meta/", api.Meta.as_view()),
     path(r"detail/<str:version>", api.Detail.as_view()),
     path(r"schedule/<str:trace_id>", api.Schedule.as_view()),
-    re_path(r"^stream/(?P<trace_id>[a-zA-Z0-9_-]{1,64})$", api.plugin_stream, name="plugin_stream"),
+    path(r"stream/<str:trace_id>", api.Stream.as_view()),
 ]
 
 # add log api
