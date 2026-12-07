@@ -9,6 +9,14 @@ an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express o
 specific language governing permissions and limitations under the License.
 """
 
+from pathlib import Path
+
+BASE_DIR = str(Path(__file__).parent)
+RUN_VER = "open"
+APP_CODE = "bk-plugin-test"
+BK_LOGIN_URL = "http://login.test"
+BK_LOGIN_INNER_URL = BK_LOGIN_URL
+
 SECRET_KEY = "SECRET_KEY"
 BK_APP_SECRET = "1" * 52
 BK_PLUGIN_APIGW_BACKEND_HOST = ""

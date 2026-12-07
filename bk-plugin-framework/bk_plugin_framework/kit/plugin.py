@@ -166,6 +166,11 @@ class Plugin(metaclass=PluginMeta):
     def execute(self, inputs: InputsModel, context: Context):
         raise NotImplementedError()
 
+    @classmethod
+    def stream_output(cls, request, execution):
+        """Return an SSE response for an authenticated execution, or None if unsupported."""
+        return None
+
     def wait_poll(self, interval: int):
         self.is_waiting_callback = False
         self._poll_interval = max(interval, 0)
