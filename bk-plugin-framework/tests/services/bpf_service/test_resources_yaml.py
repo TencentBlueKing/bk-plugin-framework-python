@@ -49,3 +49,23 @@ class TestGatewayResources:
                 "resourcePermissionRequired": False,
             }
             assert resource["backend"]["path"] == expected_backend_path
+
+    def test_stream_is_a_separately_authorized_sse_resource(self):
+        template = Engine().from_string(RESOURCE_TEMPLATE.read_text(encoding="utf-8"))
+        path = "/bk_plugin/stream/{trace_id}"
+        for sub_path, prefix in (("", ""), ("subpath", "/{env.api_sub_path}")):
+            rendered = template.render(Context({"settings": {"BK_PLUGIN_APIGW_BACKEND_SUB_PATH": sub_path}}))
+            operation = yaml.safe_load(rendered)["paths"][path]["get"]
+            assert operation["operationId"] == "stream"
+            assert "text/event-stream" in operation["responses"]["200"]["content"]
+            resource = operation["x-bk-apigateway-resource"]
+            assert resource["matchSubpath"] is False
+            assert resource["allowApplyPermission"] is True
+            assert resource["authConfig"] == {
+                "userVerifiedRequired": False,
+                "appVerifiedRequired": True,
+                "resourcePermissionRequired": True,
+            }
+            assert resource["backend"]["path"] == prefix + path
+            assert resource["backend"]["method"] == "get"
+            assert resource["backend"]["matchSubpath"] is False

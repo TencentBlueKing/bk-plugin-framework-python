@@ -30,6 +30,7 @@ urlpatterns = [
     path(r"meta/", api.Meta.as_view()),
     path(r"detail/<str:version>", api.Detail.as_view()),
     path(r"schedule/<str:trace_id>", api.Schedule.as_view()),
+    path(r"stream/<str:trace_id>", api.Stream.as_view()),
 ]
 
 # add log api

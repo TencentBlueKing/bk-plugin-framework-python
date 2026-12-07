@@ -63,17 +63,15 @@ class ExecuteResult:
 class BKPluginExecutor:
     SCHEDULE_TASK_NAME = "bk_plugin_framework.runtime.schedule.celery.tasks.schedule"
 
-    def __init__(self, trace_id: str):
+    def __init__(self, trace_id: str, caller_app_code: str = ""):
         self.trace_id = trace_id
+        self.caller_app_code = caller_app_code
 
-    def _dump_schedule_data(self, inputs: dict, context: dict, outputs: dict):
-        return json.dumps(
-            {
-                "inputs": inputs,
-                "context": context,
-                "outputs": outputs,
-            }
-        )
+    def _dump_schedule_data(self, inputs: dict, context: dict, outputs: dict, caller_app_code: str = ""):
+        data = {"inputs": inputs, "context": context, "outputs": outputs}
+        if caller_app_code:
+            data["caller_app_code"] = caller_app_code
+        return json.dumps(data)
 
     def _load_schedule_data(self, schedule: Schedule) -> dict:
         return json.loads(schedule.data)
@@ -149,7 +147,10 @@ class BKPluginExecutor:
             # prepare persistent data for schedule
             try:
                 schedule_data = self._dump_schedule_data(
-                    inputs=inputs, context=context.schedule_context, outputs=context.outputs
+                    inputs=inputs,
+                    context=context.schedule_context,
+                    outputs=context.outputs,
+                    caller_app_code=self.caller_app_code,
                 )
             except Exception as e:
                 logger.exception("[execute] schedule data json dumps error")
@@ -266,7 +267,10 @@ class BKPluginExecutor:
         context.data = context_inputs_cls(**schedule_data["context"]["data"])
         try:
             schedule_data = self._dump_schedule_data(
-                inputs=schedule_data["inputs"], context=context.schedule_context, outputs=context.outputs
+                inputs=schedule_data["inputs"],
+                context=context.schedule_context,
+                outputs=context.outputs,
+                caller_app_code=schedule_data.get("caller_app_code", ""),
             )
         except Exception:
             logger.exception("[execute] schedule data json dumps error")

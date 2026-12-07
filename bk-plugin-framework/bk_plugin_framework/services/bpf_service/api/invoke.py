@@ -23,6 +23,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from bk_plugin_framework.hub import VersionHub
+from bk_plugin_framework.kit.execution import verified_caller_app_code
 from bk_plugin_framework.runtime.executor import BKPluginExecutor
 from bk_plugin_framework.serializers import standard_response_enveloper
 from bk_plugin_framework.services.bpf_service.api.permissions import (
@@ -90,7 +91,7 @@ class Invoke(APIView):
             )
         request_data = data_serializer.validated_data
 
-        executor = BKPluginExecutor(trace_id=request.trace_id)
+        executor = BKPluginExecutor(trace_id=request.trace_id, caller_app_code=verified_caller_app_code(request))
 
         try:
             execute_result = executor.execute(

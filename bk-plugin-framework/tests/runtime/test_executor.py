@@ -283,10 +283,13 @@ class TestBKPluginExecutor:
             state=State.CALLBACK.value, invoke_count=2, data=schedule.data
         )
 
-    def test_schedule__plugin_execute_success(self, executor, plugin_cls):
+    @pytest.mark.parametrize("caller_app_code", ["", "sops"])
+    def test_schedule__plugin_execute_success(self, executor, plugin_cls, caller_app_code):
         schedule = MagicMock()
         schedule.invoke_count = 1
         schedule.data = '{"inputs": {"success": true}, "context": {"storage": {}, "outputs": {}, "data": {"b": "1"}}, "outputs": {}}'  # noqa
+        if caller_app_code:
+            schedule.data = schedule.data[:-1] + ', "caller_app_code": "sops"}'
         Schedule = MagicMock()
         now = MagicMock(return_value="now")
 

@@ -140,6 +140,11 @@ class TestPlugin:
         assert isinstance(prepare_callback, CallbackPreparation)
         assert len(prepare_callback.id) == 32
 
+    def test_dict_publishes_output_stream(self, my_plugin_cls, monkeypatch):
+        capability = {"protocol": "agui-sse-v1", "output_key": "output"}
+        monkeypatch.setattr(my_plugin_cls.Meta, "output_stream", capability, raising=False)
+        assert my_plugin_cls.dict()["output_stream"] == capability
+
     def test_dict(self, my_plugin_cls):
         assert my_plugin_cls.dict() == {
             "desc": "",
