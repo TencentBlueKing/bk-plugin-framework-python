@@ -210,6 +210,10 @@ class Plugin(metaclass=PluginMeta):
             },
         }
 
+        answer_stream = getattr(cls.Meta, "answer_stream", None)
+        if answer_stream:
+            data["answer_stream"] = answer_stream
+
         inputs_cls = getattr(cls, "Inputs", None)
         if inputs_cls:
             inputs_schema = cls._trim_schema(inputs_cls.schema())

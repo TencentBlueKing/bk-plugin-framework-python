@@ -59,6 +59,7 @@ class DetailResponseSerializer(StandardResponseSerializer):
         inputs = InputsFieldsSerializer(help_text="输入模型")
         context_inputs = ContextInputsFieldsSerializer(help_text="上下文输入模型")
         outputs = OutputsFieldsSerializer(help_text="输出模型")
+        answer_stream = serializers.DictField(required=False, help_text="可选的回答流协议和输出字段")
         forms = DetailFormsSerializer(help_text="表单数据")
 
     data = DetailDataSerializer(help_text="接口数据")
